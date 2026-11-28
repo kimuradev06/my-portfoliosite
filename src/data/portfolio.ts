@@ -118,7 +118,7 @@ export const PORTFOLIO = {
     ] satisfies StrengthItem[],
     certifications: [
       { name: '基本情報技術者試験（FE）', status: '学習中' },
-      { name: 'ITパスポート', status: '取得済み',year: '2026年3月' },
+      { name: 'ITパスポート', status: '取得済',year: '2026年3月' },
       { name: 'LinuC レベル1 / Linux基礎', status: '学習中' },
       { name: 'FP3級 / 銀行業務検定（法務・財務）※仮', status: '取得済', year: '前職取得' },
     ] satisfies CertificationItem[],
