@@ -71,7 +71,7 @@ export const PORTFOLIO = {
 
   hero: {
     name: 'きむ（KIMU）',
-    role: 'AI / Web Engineer Candidate · Former Banker',
+    role: 'Banker → AI / Web Engineer Candidate',
     headline:
       '銀行員として培ったリスク管理・要件整理・安全設計の視点を土台に、RAG や Web アプリを設計から実装・検証まで形にする AI エンジニアを目指しています。',
     primaryCta: {
@@ -85,7 +85,7 @@ export const PORTFOLIO = {
     facts: [
       {
         label: 'Background',
-        value: '元・銀行員',
+        value: '現職・銀行員',
         detail: 'リスク管理・要件整理・改善',
       },
       {
@@ -109,8 +109,8 @@ export const PORTFOLIO = {
   about: {
     lead: '金融実務の「正確性と安全設計」を、AI・Web プロダクト開発の品質へ。',
     paragraphs: [
-      '前職では銀行員として、ミスが許されない金融実務や顧客課題のヒアリング、業務フローの改善に携わってきました。日々の業務を通じて仕組みやシステムが安心を支えていることを実感し、自らプロダクトを設計・開発する側へ挑戦するためエンジニア転身を決意しました。',
-      '現在は Python・FastAPI・React・TypeScript・AWS・RAG を中心に、手を動かして個人開発と検証を継続しています。「利用者のハードルを下げつつ、データの安全性と回答精度を担保する設計」を意識して開発に取り組んでいます。',
+      '現在は銀行員として、ミスが許されない金融実務や顧客課題のヒアリング、業務フローの改善に携わっています。日々の業務を通じて仕組みやシステムが安心を支えていることを実感し、自らプロダクトを設計・開発する側へ挑戦するためエンジニア転身を目指しています。',
+      '業務と並行して Python・FastAPI・React・TypeScript・AWS・RAG を中心に個人開発と検証を継続しています。「利用者のハードルを下げつつ、データの安全性と回答精度を担保する設計」を意識して開発に取り組んでいます。',
     ],
     strengths: [
       {
@@ -129,19 +129,19 @@ export const PORTFOLIO = {
         tag: 'Documentation × Self-Driven',
         title: '規程を読み解く力を活かし、新技術を自走して実装する',
         description:
-          '複雑な金融規程やマニュアルを正確に読み込んでいた姿勢をベースに、公式ドキュメントやエラーログを粘り強く追い、バックエンドからクラウドデプロイまで一貫して形にしています。',
+          '複雑な金融規程やマニュアルを正確に読み込む姿勢をベースに、公式ドキュメントやエラーログを粘り強く追い、バックエンドからクラウドデプロイまで一貫して形にしています。',
       },
     ] satisfies StrengthItem[],
     timeline: [
       {
-        period: '現在',
+        period: '並行',
         title: 'AI・Web エンジニア転身に向けた個人開発・学習',
         subtitle: 'Python / FastAPI / React / TypeScript / RAG / AWS',
         summary:
           'RAG アプリ（travel-shiori-rag）や URL 共有型 Web アプリ（nomikai-share）の設計・実装・テスト・公開を一貫して実施。',
       },
       {
-        period: '前職',
+        period: '現職',
         title: '金融機関（銀行員）',
         subtitle: '金融実務・顧客折衝・業務改善',
         summary:
@@ -209,25 +209,32 @@ export const PORTFOLIO = {
       visibility: 'public',
       visibilityNote: 'Public · 公開中',
       summary:
-        'ログイン不要・URL を共有するだけで、飲み会の日程・場所・時間をひと目で確認できるシンプルな Web アプリ。幹事の案内作成から参加者の確認まで、アカウント登録やアプリ導入の手間をなくすことにこだわって開発・公開しました。',
+        'ログイン不要・URL を共有するだけで、飲み会の日程・場所・時間・出欠・精算（割り勘）をまとめて管理できる Web アプリ。幹事の案内作成から参加者の確認・出欠登録まで、アカウント登録の手間をなくしつつ安全性も担保して開発・公開しました。',
       highlights: [
         {
           title: 'ログイン不要・ワン URL 共有 UX',
           detail:
-            '参加者がリンクを開くだけで必要情報へ即アクセスでき、グループチャット内での情報埋没を防止。',
+            '128bit ランダムトークンの共有 URL を開くだけで日程・場所・時間・出欠・精算へ即アクセスでき、スマホ閲覧でも迷わない情報設計。',
         },
         {
-          title: 'スマホ閲覧を前提とした明快な情報設計',
+          title: '安全な認可設計と割り勘ロジック',
           detail:
-            '日程・場所・時間といった当日確認したい項目を優先配置し、移動中でも迷わず把握できる画面構成。',
+            '256bit 管理トークンの SHA-256 ハッシュ保持や Web Crypto API の PBKDF2 パスコード認可、端数調整込みの最小送金リスト計算を実装。',
         },
         {
-          title: 'Cloudflare Workers による高速配信',
+          title: 'Workers＋D1 共通設計と自動テスト',
           detail:
-            'エッジ環境へデプロイし、軽量・高速なレスポンスとシンプルな運用構成を実現。',
+            'Web 標準ハンドラで Cloudflare Workers（D1）とローカル Node.js（SQLite）の両環境で動作し、node:test による一気通貫テストを整備。',
         },
       ],
-      stack: ['TypeScript', 'React', 'Cloudflare Workers', 'Git / GitHub'],
+      stack: [
+        'JavaScript (ESM)',
+        'HTML / CSS',
+        'Cloudflare Workers',
+        'Cloudflare D1 (SQLite)',
+        'Node.js',
+        'Web Crypto API',
+      ],
       links: [
         {
           label: '公開アプリを見る',

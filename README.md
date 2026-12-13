@@ -6,7 +6,7 @@
 ## セクション構成
 
 - **Hero**：氏名・肩書き・キャッチコピー・主要アクション・4つのハイライト
-- **About & Strengths**：銀行員時代の経験（リスク管理・要件整理・安全設計）× AI/Web 開発の強み、経歴、資格
+- **About & Strengths**：銀行員としての経験（リスク管理・要件整理・安全設計）× AI/Web 開発の強み、経歴、資格
 - **Projects**：制作物（`travel-shiori-rag` / `nomikai-share`）の概要・設計の工夫・技術スタック・リンク
 - **Skills**：AI/LLM・Backend・Frontend・Infrastructure/Cloud の4カテゴリ整理
 - **Contact & Links**：GitHub や公開アプリへの導線
