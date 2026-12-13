@@ -1,283 +1,291 @@
-export interface HighlightItem {
+export interface FactItem {
   label: string;
   value: string;
-  note: string;
+  detail: string;
 }
 
 export interface StrengthItem {
+  tag: string;
   title: string;
-  fromBank: string;
-  toInfra: string;
+  description: string;
+}
+
+export interface TimelineItem {
+  period: string;
+  title: string;
+  subtitle: string;
+  summary: string;
 }
 
 export interface CertificationItem {
   name: string;
   status: '取得済' | '学習中';
-  year?: string;
+  date?: string;
 }
 
-export type LearningStatus = '制作で使用' | '学習中' | '次の目標';
+export interface ProjectHighlight {
+  title: string;
+  detail: string;
+}
 
-export interface LearningTechItem {
+export interface ProjectLink {
+  label: string;
+  href: string;
+  primary?: boolean;
+}
+
+export interface ProjectItem {
+  id: string;
+  number: string;
   name: string;
-  status: LearningStatus;
+  subtitle: string;
+  category: string;
+  visibility: 'public' | 'private';
+  visibilityNote: string;
+  summary: string;
+  highlights: ProjectHighlight[];
+  stack: string[];
+  links: ProjectLink[];
+}
+
+export interface SkillCategory {
+  category: string;
+  summary: string;
+  items: string[];
+}
+
+export interface ContactLinkItem {
+  label: string;
+  value: string;
+  href: string;
   note: string;
 }
 
-export interface LearningGroup {
-  category: string;
-  items: LearningTechItem[];
-}
-
-export interface WorkItem {
-  id: string;
-  code: string;
-  title: string;
-  period: string;
-  type: string;
-  summary: string;
-  motivation: string;
-  learnings: string[];
-  stack: string[];
-  links?: { label: string; href: string }[];
-}
-
-export interface CareerEntry {
-  period: string;
-  organization: string;
-  role: string;
-  summary: string;
-  highlights: string[];
-}
-
-export interface OutputEntry {
-  date: string;
-  title: string;
-  platform: string;
-  href: string;
-}
-
-export interface ContactItem {
-  label: string;
-  value: string;
-  href?: string;
-  copyable?: boolean;
-}
-
-/**
- * ============================================================
- * ポートフォリオ設定ファイル（初学者・異業種転職向け）
- * 銀行員からのキャリアチェンジを強みとして伝えつつ、
- * 学習状況・個人開発・アウトプットを誠実にまとめられます。
- * ============================================================
- */
 export const PORTFOLIO = {
   meta: {
-    docTitle: 'kimu.dev',
-    version: 'Updated 2026.11',
-    status: 'エンジニア転職活動中 / カジュアル面談歓迎',
+    siteName: 'kimu.dev',
+    updatedAt: '2026.12',
+    status: 'AI エンジニア（第二新卒）志望',
     location: 'Tokyo, Japan',
   },
 
-  profile: {
+  hero: {
     name: 'きむ（KIMU）',
-    role: 'Aspiring Backend / Infrastructure Engineer',
+    role: 'AI / Web Engineer Candidate · Former Banker',
     headline:
-      '銀行員として培った「正確性・リスク意識・課題解決力」を土台に、バックエンド・インフラエンジニアを目指して日々学習と開発に取り組んでいます。',
-    story: [
-      '前職では銀行員として、ミスが許されない金融実務や顧客課題のヒアリング・業務改善に携わってきました。日々の業務の中で、システムやインフラが社会の安心を支えていることを実感し、「自分も裏側の仕組みをつくる側になりたい」とエンジニアへの転身を決意しました。',
-      '現在はまだ学習を始めた段階ですが、公式ドキュメントを丁寧に読み解く姿勢と、手を動かして検証・記録する習慣を大切にしながら、Webの基礎・Linux・クラウド（AWS / Cloudflare）・バックエンド開発を継続的に学んでいます。',
+      '銀行員として培ったリスク管理・要件整理・安全設計の視点を土台に、RAG や Web アプリを設計から実装・検証まで形にする AI エンジニアを目指しています。',
+    primaryCta: {
+      label: '制作物を見る',
+      href: '#projects',
+    },
+    secondaryCta: {
+      label: 'GitHub',
+      href: 'https://github.com/kimuradev06',
+    },
+    facts: [
+      {
+        label: 'Background',
+        value: '元・銀行員',
+        detail: 'リスク管理・要件整理・改善',
+      },
+      {
+        label: 'Focus',
+        value: 'AI / RAG・Web 開発',
+        detail: '検索設計・精度検証・実用 UX',
+      },
+      {
+        label: 'Core Stack',
+        value: 'Python / TypeScript',
+        detail: 'FastAPI・React・AWS・pgvector',
+      },
+      {
+        label: 'Qualification',
+        value: 'ITパスポート取得済',
+        detail: '2026年3月 / 基本情報・LinuC 学習中',
+      },
+    ] satisfies FactItem[],
+  },
+
+  about: {
+    lead: '金融実務の「正確性と安全設計」を、AI・Web プロダクト開発の品質へ。',
+    paragraphs: [
+      '前職では銀行員として、ミスが許されない金融実務や顧客課題のヒアリング、業務フローの改善に携わってきました。日々の業務を通じて仕組みやシステムが安心を支えていることを実感し、自らプロダクトを設計・開発する側へ挑戦するためエンジニア転身を決意しました。',
+      '現在は Python・FastAPI・React・TypeScript・AWS・RAG を中心に、手を動かして個人開発と検証を継続しています。「利用者のハードルを下げつつ、データの安全性と回答精度を担保する設計」を意識して開発に取り組んでいます。',
     ],
-    highlights: [
-      { label: 'Background', value: '銀行員', note: '正確性・リスク管理・折衝力' },
-      { label: 'Target Role', value: 'Backend / Infra', note: 'サーバー・クラウド基盤志望' },
-      { label: 'Current Focus', value: 'Linux / Cloud', note: 'Web基礎・Docker・AWS学習中' },
-      { label: 'Style', value: '手を動かして学ぶ', note: 'アウトプット・継続検証' },
-    ] satisfies HighlightItem[],
     strengths: [
       {
-        title: '正確性・リスク管理意識',
-        fromBank: '金額や手続きに一切のミスが許されない銀行実務で、確認手順の徹底とリスクの事前洗い出しを習慣化。',
-        toInfra: 'インフラ運用やバックエンド設計において、障害を未然に防ぐチェック体制・安全な変更手順の意識へ活かします。',
+        tag: 'Risk Management × AI Safety',
+        title: 'リスク管理の視点を、AI の安全設計と精度検証へ',
+        description:
+          '誤りが許されない銀行実務の習慣を活かし、RAG では構造化データと意味検索の分離、share_id 単位のデータ分離、ハルシネーション抑制、自動テストと定量的な精度検証を重視しています。',
       },
       {
-        title: '業務理解と丁寧なコミュニケーション',
-        fromBank: '個人のお客様や社内関係部門と連携し、背景や課題を整理して最適な提案を行ってきました。',
-        toInfra: 'ビジネス要件を正しく汲み取り、開発チーム・運用メンバーと認識を揃えて進める力として活かします。',
+        tag: 'Requirement Analysis × Product UX',
+        title: '丁寧な要件整理から、迷わず使える設計へ落とし込む',
+        description:
+          '顧客や社内関係部門との折衝で培った課題整理力を活かし、「ログイン不要・URL 共有」など使う人の負担を最小化した実用的な Web アプリを設計・実装しています。',
       },
       {
-        title: '規程・ドキュメントを正確に読み解く力',
-        fromBank: '複雑な金融規程や法令・マニュアルを読み込み、実務へ正しく落とし込む業務を継続。',
-        toInfra: '技術の公式ドキュメント・エラーログ・セキュリティ要件を粘り強く読み解く学習姿勢につながっています。',
-      },
-      {
-        title: '地道な継続力と改善志向',
-        fromBank: '日々の業務における非効率な手順を見直し、チーム全体で再現できる形に整えてきました。',
-        toInfra: '毎日の学習記録や自動化（IaC・CI/CD）への関心につながっており、着実にスキルを積み上げています。',
+        tag: 'Documentation × Self-Driven',
+        title: '規程を読み解く力を活かし、新技術を自走して実装する',
+        description:
+          '複雑な金融規程やマニュアルを正確に読み込んでいた姿勢をベースに、公式ドキュメントやエラーログを粘り強く追い、バックエンドからクラウドデプロイまで一貫して形にしています。',
       },
     ] satisfies StrengthItem[],
+    timeline: [
+      {
+        period: '現在',
+        title: 'AI・Web エンジニア転身に向けた個人開発・学習',
+        subtitle: 'Python / FastAPI / React / TypeScript / RAG / AWS',
+        summary:
+          'RAG アプリ（travel-shiori-rag）や URL 共有型 Web アプリ（nomikai-share）の設計・実装・テスト・公開を一貫して実施。',
+      },
+      {
+        period: '前職',
+        title: '金融機関（銀行員）',
+        subtitle: '金融実務・顧客折衝・業務改善',
+        summary:
+          '厳格な正確性とコンプライアンスが求められる業務に従事。確認手順の標準化・チェック体制の整備、顧客課題のヒアリングと提案を担当。',
+      },
+    ] satisfies TimelineItem[],
     certifications: [
+      { name: 'ITパスポート', status: '取得済', date: '2026年3月' },
       { name: '基本情報技術者試験（FE）', status: '学習中' },
-      { name: 'ITパスポート', status: '取得済',year: '2026年3月' },
-      { name: 'LinuC レベル1 / Linux基礎', status: '学習中' },
-      { name: 'FP3級 / 銀行業務検定（法務・財務）※仮', status: '取得済', year: '前職取得' },
+      { name: 'LinuC レベル1', status: '学習中' },
     ] satisfies CertificationItem[],
   },
 
-  learning: [
+  projects: [
     {
-      category: 'インフラ・ネットワーク基礎',
-      items: [
-        {
-          name: 'Linux / CLI',
-          status: '学習中',
-          note: 'ファイル操作・権限・プロセス・ネットワーク確認コマンドを仮想環境で実践中',
-        },
-        {
-          name: 'Cloudflare Pages / DNS',
-          status: '制作で使用',
-          note: '本ポートフォリオサイトのビルド設定・ホスティング・独自ドメイン/HTTPSの基本を実践',
-        },
-        {
-          name: 'Docker',
-          status: '学習中',
-          note: 'Dockerfile・docker compose を使ったローカル開発環境の構築を学習中',
-        },
-        {
-          name: 'AWS（VPC / EC2 / RDS / IAM）',
-          status: '学習中',
-          note: 'ネットワーク構成や最小権限の考え方をハンズオンで検証中',
-        },
-      ],
-    },
-    {
-      category: 'バックエンド・開発基礎',
-      items: [
-        {
-          name: 'Git / GitHub',
-          status: '制作で使用',
-          note: 'ブランチ運用・コミット履歴管理・Pull Request の基本フローを実践',
-        },
-        {
-          name: 'TypeScript / HTML / CSS',
-          status: '制作で使用',
-          note: '本ポートフォリオサイトの構築を通じてコンポーネント設計と型チェックを経験',
-        },
-        {
-          name: 'Go または Python（バックエンド）',
-          status: '学習中',
-          note: 'HTTPサーバー・REST APIの基礎とエラーハンドリングを学習中',
-        },
-        {
-          name: 'SQL / PostgreSQL',
-          status: '次の目標',
-          note: 'テーブル設計・正規化・基本的なCRUDとトランザクションの理解を予定',
-        },
-      ],
-    },
-  ] satisfies LearningGroup[],
-
-  works: [
-    {
-      id: 'portfolio-site',
-      code: 'WORK-01',
-      title: 'ドキュメント風ポートフォリオサイト（本サイト）',
-      period: '2026.11',
-      type: '個人制作・Cloudflare デプロイ',
+      id: 'travel-shiori-rag',
+      number: '01',
+      name: 'travel-shiori-rag',
+      subtitle: '旅行のしおり ＋ 自由メモ RAG 検索アプリ',
+      category: 'RAG / Full-Stack Web App',
+      visibility: 'private',
+      visibilityNote: 'Private（面接時共有可）',
       summary:
-        '自身の経歴や学習状況をわかりやすく伝えるために作成した静的ポートフォリオサイト。読みやすさと表示速度を重視し、Cloudflare での公開までを一貫して行いました。',
-      motivation:
-        '初めて自分のWebサイトを設計・ビルド・デプロイする一連の流れを経験し、フロントエンドからホスティングまでの仕組みを体感するために制作しました。',
-      learnings: [
-        'Vite + TypeScript による静的ビルドの仕組みと、データ定義と表示ロジックの分離',
-        'Cloudflare Pages / Workers Static Assets の設定（wrangler.jsonc・セキュリティヘッダー）',
-        'レスポンシブ設計や見出し構造など、読み手にとって分かりやすい情報整理の考え方',
-      ],
-      stack: ['TypeScript', 'React', 'Vite', 'Cloudflare', 'Git / GitHub'],
-      links: [{ label: 'GitHub Repository', href: 'https://github.com/' }],
-    },
-    {
-      id: 'learning-api-app',
-      code: 'WORK-02',
-      title: '学習記録用 REST API ＆ Docker 検証環境（制作予定 / 学習中）',
-      period: '2026.11 — 進行中',
-      type: '学習アウトプット',
-      summary:
-        '日々の勉強時間やメモを登録・取得できるシンプルなバックエンドAPIと、Docker Compose によるDB連携環境を構築しながら、Webリクエストの裏側を学んでいます。',
-      motivation:
-        '「APIとは何か」「DBとどう通信しているか」を本を読むだけでなく、実際にコンテナを動かしてログやSQLを確認しながら理解するため。',
-      learnings: [
-        'HTTPメソッド・ステータスコード・JSONレスポンスの基本設計',
-        'Docker Compose を使ったアプリコンテナとDBコンテナのネットワーク連携',
-        '環境変数による設定分離と、エラー時にログから原因を追うデバッグ手順',
-      ],
-      stack: ['Docker', 'Linux', 'REST API', 'SQL（学習中）'],
-    },
-  ] satisfies WorkItem[],
-
-  career: [
-    {
-      period: '2026.XX — Present',
-      organization: 'エンジニア転職に向けた学習期間',
-      role: 'バックエンド・インフラ領域の独学・実践',
-      summary:
-        '未経験からバックエンド・インフラエンジニアとして活躍するため、基礎理論とハンズオン検証を両立して学習を継続しています。',
+        'ログイン不要・URL 共有で使える旅行のしおり管理と、自由記述メモを対象とした RAG（検索拡張生成）検索を組み合わせた Web アプリケーション。旅程の確認から「あのメモどこだっけ？」の自然言語検索までを安全かつ正確に完結できる設計を目指しました。',
       highlights: [
-        'Linux・ネットワーク・HTTPの基礎を整理し、学習内容を技術メモとして記録',
-        'Git / GitHub と Cloudflare を用いたポートフォリオ構築・デプロイを実践',
-        '基本情報技術者・AWS CLF などの資格取得に向けた体系的な学習を進行中',
+        {
+          title: '構造化データと意味検索の分離',
+          detail:
+            '日時・予定などの厳密な構造化データと、自由メモに対するベクトル検索（pgvector）を役割分離し、正確性と検索柔軟性を両立。',
+        },
+        {
+          title: 'share_id による厳格なデータ分離',
+          detail:
+            'ログイン不要の URL 共有モデルでも、しおり単位の share_id で参照・検索スコープを完全に分離し、他データ混入を防止。',
+        },
+        {
+          title: 'ハルシネーション抑制',
+          detail:
+            '検索コンテキストとプロンプト制約を設計し、登録メモに根拠がない情報の推測・捏造を抑える応答制御を実装。',
+        },
+        {
+          title: '自動テスト＆精度検証',
+          detail:
+            'API の自動テストに加え、RAG の検索ヒット・回答品質を継続的に確認できる精度検証フローを構築。',
+        },
       ],
+      stack: [
+        'React',
+        'TypeScript',
+        'Vite',
+        'FastAPI',
+        'PostgreSQL (Neon + pgvector)',
+        'Gemini API',
+        'Docker',
+        'AWS Lambda',
+      ],
+      links: [],
     },
     {
-      period: '20XX.04 — 20XX.XX',
-      organization: '〇〇銀行（仮）',
-      role: '銀行員（営業 / 融資・事務 ※ご自身の担当に書き換え）',
+      id: 'nomikai-share',
+      number: '02',
+      name: 'nomikai-share',
+      subtitle: 'URL 共有型 飲み会案内アプリ',
+      category: 'Web App / Edge Deploy',
+      visibility: 'public',
+      visibilityNote: 'Public · 公開中',
       summary:
-        '金融機関にて、厳格なコンプライアンスと正確性が求められる実務を担当。お客様や関係部署との丁寧な折衝と業務効率化に取り組みました。',
+        'ログイン不要・URL を共有するだけで、飲み会の日程・場所・時間をひと目で確認できるシンプルな Web アプリ。幹事の案内作成から参加者の確認まで、アカウント登録やアプリ導入の手間をなくすことにこだわって開発・公開しました。',
       highlights: [
-        'ミスが許されない事務・確認業務において、チェックリスト整備と二重確認を徹底',
-        '顧客の課題をヒアリングし、状況に応じた金融商品・業務手続きの提案を実施',
-        '日々の定型業務を見直し、手順書を整理することでチーム全体の作業品質を向上',
+        {
+          title: 'ログイン不要・ワン URL 共有 UX',
+          detail:
+            '参加者がリンクを開くだけで必要情報へ即アクセスでき、グループチャット内での情報埋没を防止。',
+        },
+        {
+          title: 'スマホ閲覧を前提とした明快な情報設計',
+          detail:
+            '日程・場所・時間といった当日確認したい項目を優先配置し、移動中でも迷わず把握できる画面構成。',
+        },
+        {
+          title: 'Cloudflare Workers による高速配信',
+          detail:
+            'エッジ環境へデプロイし、軽量・高速なレスポンスとシンプルな運用構成を実現。',
+        },
+      ],
+      stack: ['TypeScript', 'React', 'Cloudflare Workers', 'Git / GitHub'],
+      links: [
+        {
+          label: '公開アプリを見る',
+          href: 'https://nomikai-share.kimura-dev06.workers.dev/',
+          primary: true,
+        },
+        {
+          label: 'GitHub',
+          href: 'https://github.com/kimuradev06/nomikai-share',
+        },
       ],
     },
-  ] satisfies CareerEntry[],
+  ] satisfies ProjectItem[],
 
-  outputs: [
+  skills: [
     {
-      date: '2026.11',
-      title: '【初学者メモ】銀行員からエンジニアを目指してポートフォリオをCloudflareに公開した記録',
-      platform: 'Zenn（仮）',
-      href: 'https://zenn.dev/',
+      category: 'AI / LLM',
+      summary: 'RAG 設計・検索精度向上・安全なプロンプト制御',
+      items: ['RAG アーキテクチャ設計', 'Gemini API', 'pgvector', 'ハルシネーション抑制', '精度検証'],
     },
     {
-      date: '2026.11',
-      title: 'Linuxコマンドと権限管理の基礎をハンズオンで整理してみた',
-      platform: 'Zenn（仮）',
-      href: 'https://zenn.dev/',
+      category: 'Backend',
+      summary: '型安全な API 設計・データ分離・自動テスト',
+      items: ['Python', 'FastAPI', 'REST API 設計', 'PostgreSQL (Neon)', '自動テスト'],
     },
-  ] satisfies OutputEntry[],
+    {
+      category: 'Frontend',
+      summary: '直感的な UI 実装・レスポンシブ設計',
+      items: ['TypeScript', 'React', 'Vite', 'HTML / CSS', 'レスポンシブ UX'],
+    },
+    {
+      category: 'Infrastructure / Cloud',
+      summary: 'コンテナ検証・サーバーレス / エッジ運用',
+      items: ['AWS Lambda', 'Docker', 'Cloudflare Workers / Pages', 'Git / GitHub', 'Linux 基礎'],
+    },
+  ] satisfies SkillCategory[],
 
-  contacts: [
-    {
-      label: 'Email',
-      value: 'hello@example.dev',
-      href: 'mailto:hello@example.dev',
-      copyable: true,
-    },
-    {
-      label: 'GitHub',
-      value: 'github.com/your-handle',
-      href: 'https://github.com/',
-    },
-    {
-      label: 'Zenn',
-      value: 'zenn.dev/your-handle',
-      href: 'https://zenn.dev/',
-    },
-    {
-      label: 'X (Twitter)',
-      value: '@your_handle',
-      href: 'https://x.com/',
-    },
-  ] satisfies ContactItem[],
+  contact: {
+    lead: 'AI エンジニア（第二新卒枠）としての選考・カジュアル面談のご相談や、Private リポジトリ（travel-shiori-rag）のコード・デモ共有につきましては、応募経由または GitHub プロフィールよりお気軽にご連絡ください。',
+    links: [
+      {
+        label: 'GitHub',
+        value: 'github.com/kimuradev06',
+        href: 'https://github.com/kimuradev06',
+        note: '公開リポジトリ・プロフィール',
+      },
+      {
+        label: 'Live App',
+        value: 'nomikai-share.kimura-dev06.workers.dev',
+        href: 'https://nomikai-share.kimura-dev06.workers.dev/',
+        note: 'URL 共有型 飲み会案内アプリ',
+      },
+      {
+        label: 'Portfolio Source',
+        value: 'github.com/kimuradev06/my-portfoliosite',
+        href: 'https://github.com/kimuradev06/my-portfoliosite',
+        note: '本ポートフォリオサイトのソースコード',
+      },
+    ] satisfies ContactLinkItem[],
+  },
 };
