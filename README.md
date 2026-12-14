@@ -1,17 +1,15 @@
-# Portfolio Site（銀行員からバックエンド・インフラエンジニアへ）
+# my-portfoliosite（KIMU | AI Engineer Portfolio）
 
-シンプル・ドキュメント風のライトモード基調ポートフォリオサイト（Vite + React + TypeScript）です。  
-異業種（銀行員）からバックエンド・インフラエンジニアを目指す方向けに、前職での強み・学習状況・個人制作物・学習メモを誠実にわかりやすく伝える構成になっています。Cloudflare Pages / Cloudflare Workers（Static Assets）へそのままデプロイできます。
+白基調のシンプルなミニマルデザインで構築したポートフォリオサイト（Vite + React + TypeScript）です。  
+銀行員から AI エンジニア（第二新卒枠）を目指す経歴・強み・制作物・技術スタックを採用担当者・技術面接官向けに簡潔にまとめています。
 
-## 主な構成
+## セクション構成
 
-- **01 Overview**：転職ステータス・自己紹介の要約・4つのハイライト
-- **02 About & Strengths**：エンジニアを目指す理由、銀行員時代の強み×エンジニア業務への活かし方、資格（取得済 / 学習中）
-- **03 Learning Stack**：実務年数ではなく「制作で使用 / 学習中 / 次の目標」のステータスで現在地を表示
-- **04 Works & Practice**：個人制作物・学習アウトプット（制作の目的・学んだこと・技術タグ）
-- **05 Career**：学習期間と銀行員時代の実務経歴
-- **06 Study Notes**：Zenn などの学習メモ・アウトプット記事一覧
-- **07 Contact**：ワンクリックコピー対応の Email・GitHub・Zenn・X リンク
+- **Hero**：氏名・肩書き・キャッチコピー・主要アクション・4つのハイライト
+- **About & Strengths**：銀行員としての経験（リスク管理・要件整理・安全設計）× AI/Web 開発の強み、経歴、資格
+- **Projects**：制作物（`travel-shiori-rag` / `nomikai-share`）の概要・設計の工夫・技術スタック・リンク
+- **Skills**：AI/LLM・Backend・Frontend・Infrastructure/Cloud の4カテゴリ整理
+- **Contact & Links**：GitHub や公開アプリへの導線
 
 ## ローカル開発
 
@@ -20,29 +18,13 @@ npm install
 npm run dev
 ```
 
-## 内容のカスタマイズ
-
-[src/data/portfolio.ts](src/data/portfolio.ts) の1ファイルを編集するだけで、すべてのテキスト・リンク・学習項目を自分専用に更新できます。
-
-## Cloudflare へのデプロイ
-
-### 方法 1：Cloudflare Pages（Git 連携・おすすめ）
-
-1. このリポジトリを GitHub へプッシュします。
-2. Cloudflare ダッシュボード → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** を選択します。
-3. 以下を設定してデプロイします：
-   - **Framework preset**: `Vite`
-   - **Build command**: `npm run build`
-   - **Build output directory**: `dist`
-
-### 方法 2：Wrangler CLI で直接デプロイ
+## ビルド・プレビュー
 
 ```bash
-# Cloudflare Workers (Static Assets) へデプロイ（wrangler.jsonc を使用）
-npm run deploy:workers
-
-# または Cloudflare Pages へデプロイ
-npm run deploy:pages
+npm run build
+npm run preview
 ```
-# my-portfoliosite
-# my-portfoliosite
+
+## コンテンツの更新
+
+[src/data/portfolio.ts](src/data/portfolio.ts) を編集することで、プロフィール・制作物・スキル・リンクを一元管理できます。

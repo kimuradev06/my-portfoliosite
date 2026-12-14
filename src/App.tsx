@@ -1,16 +1,10 @@
 import { useEffect, useState } from 'react';
-import { NAV_ITEMS, Sidebar } from './components/Sidebar';
-import { PORTFOLIO, type LearningStatus } from './data/portfolio';
-
-function statusBadgeClass(status: LearningStatus): string {
-  if (status === '制作で使用') return 'status-pill used';
-  if (status === '学習中') return 'status-pill learning';
-  return 'status-pill next';
-}
+import { Header, NAV_ITEMS } from './components/Header';
+import { ProjectCard } from './components/ProjectCard';
+import { PORTFOLIO } from './data/portfolio';
 
 export function App() {
-  const [activeId, setActiveId] = useState<string>('overview');
-  const [copiedValue, setCopiedValue] = useState<string | null>(null);
+  const [activeId, setActiveId] = useState<string>('');
 
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
@@ -28,312 +22,218 @@ export function App() {
         }
       },
       {
-        rootMargin: '-12% 0px -70% 0px',
+        rootMargin: '-18% 0px -65% 0px',
         threshold: 0,
       }
     );
 
-    sections.forEach((sec) => observer.observe(sec));
+    sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
 
-  const handleCopy = async (value: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopiedValue(value);
-      window.setTimeout(() => setCopiedValue(null), 2200);
-    } catch {
-      // Clipboard API unavailable
-    }
-  };
-
-  const githubLink = PORTFOLIO.contacts.find((c) => c.label === 'GitHub');
-  const emailContact = PORTFOLIO.contacts.find((c) => c.copyable);
-
   return (
-    <div className="doc-shell">
-      <Sidebar activeId={activeId} />
+    <div id="top" className="page-shell">
+      <Header activeId={activeId} />
 
-      <main className="doc-main">
-        {/* 01 / OVERVIEW */}
-        <section id="overview" className="doc-section">
-          <div className="status-row">
-            <span className="status-badge">
-              <span className="status-dot" />
-              {PORTFOLIO.meta.status}
-            </span>
-            <span className="location-tag">{PORTFOLIO.meta.location}</span>
-          </div>
+      <main>
+        {/* 01 / HERO */}
+        <section className="section hero-section" aria-label="プロフィール概要">
+          <div className="container">
+            <div className="hero-meta">
+              <span className="status-pill">
+                <span className="status-dot" aria-hidden="true" />
+                {PORTFOLIO.meta.status}
+              </span>
+              <span className="meta-location">{PORTFOLIO.meta.location}</span>
+            </div>
 
-          <h1 className="hero-name">{PORTFOLIO.profile.name}</h1>
-          <p className="hero-role">{PORTFOLIO.profile.role}</p>
-          <p className="hero-headline">{PORTFOLIO.profile.headline}</p>
+            <h1 className="hero-name">{PORTFOLIO.hero.name}</h1>
+            <p className="hero-role">{PORTFOLIO.hero.role}</p>
+            <p className="hero-headline">{PORTFOLIO.hero.headline}</p>
 
-          <div className="hero-actions">
-            <a href="#contact" className="btn btn-primary">
-              お問い合わせ
-            </a>
-            {githubLink?.href && (
-              <a href={githubLink.href} target="_blank" rel="noreferrer" className="btn">
-                GitHub ↗
+            <div className="hero-actions">
+              <a href={PORTFOLIO.hero.primaryCta.href} className="btn btn-primary btn-lg">
+                {PORTFOLIO.hero.primaryCta.label}
               </a>
-            )}
-            {emailContact && (
-              <button
-                type="button"
-                className="btn"
-                onClick={() => void handleCopy(emailContact.value)}
+              <a
+                href={PORTFOLIO.hero.secondaryCta.href}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-secondary btn-lg"
               >
-                {copiedValue === emailContact.value
-                  ? 'メールアドレスをコピーしました'
-                  : `Email: ${emailContact.value}`}
-              </button>
-            )}
-          </div>
+                {PORTFOLIO.hero.secondaryCta.label} ↗
+              </a>
+            </div>
 
-          <div className="highlights-grid">
-            {PORTFOLIO.profile.highlights.map((h) => (
-              <div key={h.label} className="highlight-card">
-                <div className="highlight-label">{h.label}</div>
-                <div className="highlight-value">{h.value}</div>
-                <div className="highlight-note">{h.note}</div>
-              </div>
-            ))}
+            <div className="facts-grid">
+              {PORTFOLIO.hero.facts.map((fact) => (
+                <div key={fact.label} className="fact-card">
+                  <div className="fact-label">{fact.label}</div>
+                  <div className="fact-value">{fact.value}</div>
+                  <div className="fact-detail">{fact.detail}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* 02 / ABOUT & STRENGTHS */}
-        <section id="about" className="doc-section">
-          <div className="section-kicker">02 / About &amp; Strengths</div>
-          <h2 className="section-title">エンジニアを目指す理由・前職で培った強み</h2>
+        <section id="about" className="section section-alt">
+          <div className="container">
+            <div className="section-header">
+              <span className="section-eyebrow">01 / About &amp; Strengths</span>
+              <h2 className="section-title">銀行員の経験 × AI / Web 開発の強み</h2>
+              <p className="section-lead">{PORTFOLIO.about.lead}</p>
+            </div>
 
-          <div className="prose">
-            {PORTFOLIO.profile.story.map((p, idx) => (
-              <p key={idx}>{p}</p>
-            ))}
-          </div>
+            <div className="about-prose">
+              {PORTFOLIO.about.paragraphs.map((text, index) => (
+                <p key={index}>{text}</p>
+              ))}
+            </div>
 
-          <h3 className="subsection-title">銀行員時代の経験をエンジニア業務にどう活かすか</h3>
-          <div className="principles-grid">
-            {PORTFOLIO.profile.strengths.map((item) => (
-              <div key={item.title} className="principle-card">
-                <div className="principle-title">{item.title}</div>
-                <p className="strength-line">
-                  <span className="strength-tag">前職</span>
-                  {item.fromBank}
-                </p>
-                <p className="strength-line">
-                  <span className="strength-tag accent">今後</span>
-                  {item.toInfra}
-                </p>
-              </div>
-            ))}
-          </div>
+            <div className="strengths-grid">
+              {PORTFOLIO.about.strengths.map((item) => (
+                <article key={item.title} className="strength-card">
+                  <span className="strength-tag">{item.tag}</span>
+                  <h3 className="strength-title">{item.title}</h3>
+                  <p className="strength-desc">{item.description}</p>
+                </article>
+              ))}
+            </div>
 
-          <h3 className="subsection-title">資格・学習中の検定</h3>
-          <ul className="cert-list">
-            {PORTFOLIO.profile.certifications.map((cert) => (
-              <li key={cert.name} className="cert-row">
-                <span>{cert.name}</span>
-                <span className="cert-right">
-                  {cert.year && <span className="cert-year">{cert.year}</span>}
-                  <span
-                    className={`status-pill ${cert.status === '取得済' ? 'used' : 'learning'}`}
-                  >
-                    {cert.status}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* 03 / LEARNING STACK */}
-        <section id="learning" className="doc-section">
-          <div className="section-kicker">03 / Learning Stack</div>
-          <h2 className="section-title">学習中の技術・現在地</h2>
-          <p className="section-lead">
-            実務経験はまだありませんが、基礎を大切にしながら手を動かして検証・制作に取り組んでいます。
-          </p>
-
-          <div className="skill-groups">
-            {PORTFOLIO.learning.map((group) => (
-              <div key={group.category}>
-                <h3 className="skill-group-title">{group.category}</h3>
-                <div className="doc-table-wrap">
-                  <table className="doc-table">
-                    <thead>
-                      <tr>
-                        <th style={{ width: '30%' }}>Technology</th>
-                        <th style={{ width: '16%' }}>Status</th>
-                        <th>取り組んでいること</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {group.items.map((item) => (
-                        <tr key={item.name}>
-                          <td className="skill-tech-name">{item.name}</td>
-                          <td>
-                            <span className={statusBadgeClass(item.status)}>{item.status}</span>
-                          </td>
-                          <td className="skill-scope">{item.note}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+            <div className="background-grid">
+              <div className="info-panel">
+                <h3 className="panel-title">経歴</h3>
+                <div className="timeline-list">
+                  {PORTFOLIO.about.timeline.map((entry) => (
+                    <div key={entry.title} className="timeline-item">
+                      <span className="timeline-period">{entry.period}</span>
+                      <div className="timeline-body">
+                        <div className="timeline-title">{entry.title}</div>
+                        <div className="timeline-subtitle">{entry.subtitle}</div>
+                        <p className="timeline-summary">{entry.summary}</p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-            ))}
-          </div>
-        </section>
 
-        {/* 04 / WORKS & PRACTICE */}
-        <section id="works" className="doc-section">
-          <div className="section-kicker">04 / Works &amp; Practice</div>
-          <h2 className="section-title">制作物・学習アウトプット</h2>
-
-          <div className="project-list">
-            {PORTFOLIO.works.map((work) => (
-              <article key={work.id} className="project-card">
-                <div className="project-top-meta">
-                  <span className="project-code">{work.code}</span>
-                  <span>{work.period}</span>
-                  <span>·</span>
-                  <span>{work.type}</span>
-                </div>
-
-                <h3 className="project-title">{work.title}</h3>
-                <p className="project-summary">{work.summary}</p>
-
-                <div className="case-callout">
-                  <strong>制作の目的：</strong>
-                  {work.motivation}
-                </div>
-
-                <div className="subsection-mini">学んだこと・工夫した点</div>
-                <ul className="doc-bullets">
-                  {work.learnings.map((step, idx) => (
-                    <li key={idx}>{step}</li>
+              <div className="info-panel">
+                <h3 className="panel-title">資格</h3>
+                <ul className="cert-list">
+                  {PORTFOLIO.about.certifications.map((cert) => (
+                    <li key={cert.name} className="cert-item">
+                      <span className="cert-name">{cert.name}</span>
+                      <span className="cert-meta">
+                        {cert.date && <span className="cert-date">{cert.date}</span>}
+                        <span
+                          className={`cert-badge ${
+                            cert.status === '取得済' ? 'is-acquired' : 'is-studying'
+                          }`}
+                        >
+                          {cert.status}
+                        </span>
+                      </span>
+                    </li>
                   ))}
                 </ul>
+              </div>
+            </div>
+          </div>
+        </section>
 
-                <div className="project-footer">
-                  <div className="tag-list">
-                    {work.stack.map((tech) => (
-                      <span key={tech} className="tech-pill">
-                        {tech}
+        {/* 03 / PROJECTS */}
+        <section id="projects" className="section">
+          <div className="container">
+            <div className="section-header">
+              <span className="section-eyebrow">02 / Projects</span>
+              <h2 className="section-title">制作物</h2>
+              <p className="section-lead">
+                課題設定・データ分離・精度検証・使いやすさを意識して設計・実装した個人開発プロダクトです。
+              </p>
+            </div>
+
+            <div className="projects-list">
+              {PORTFOLIO.projects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 04 / SKILLS */}
+        <section id="skills" className="section section-alt">
+          <div className="container">
+            <div className="section-header">
+              <span className="section-eyebrow">03 / Skills</span>
+              <h2 className="section-title">技術スタック</h2>
+              <p className="section-lead">
+                個人開発および検証を通じて実践している技術領域をカテゴリ別に整理しています。
+              </p>
+            </div>
+
+            <div className="skills-grid">
+              {PORTFOLIO.skills.map((group) => (
+                <article key={group.category} className="skill-card">
+                  <div className="skill-card-head">
+                    <h3 className="skill-category">{group.category}</h3>
+                    <p className="skill-summary">{group.summary}</p>
+                  </div>
+                  <div className="skill-tags">
+                    {group.items.map((skill) => (
+                      <span key={skill} className="skill-pill">
+                        {skill}
                       </span>
                     ))}
                   </div>
-
-                  {work.links && work.links.length > 0 && (
-                    <div className="link-row">
-                      {work.links.map((link) => (
-                        <a key={link.label} href={link.href} target="_blank" rel="noreferrer">
-                          {link.label} ↗
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </article>
-            ))}
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* 05 / CAREER */}
-        <section id="career" className="doc-section">
-          <div className="section-kicker">05 / Career</div>
-          <h2 className="section-title">これまでの経歴</h2>
+        {/* 05 / CONTACT & LINKS */}
+        <section id="contact" className="section contact-section">
+          <div className="container">
+            <div className="section-header">
+              <span className="section-eyebrow">04 / Contact &amp; Links</span>
+              <h2 className="section-title">リンク・お問い合わせ</h2>
+              <p className="contact-lead">{PORTFOLIO.contact.lead}</p>
+            </div>
 
-          <div className="career-list">
-            {PORTFOLIO.career.map((entry) => (
-              <div key={entry.period + entry.organization} className="career-item">
-                <div className="career-period">{entry.period}</div>
-                <div>
-                  <h3 className="career-company">{entry.organization}</h3>
-                  <div className="career-role">{entry.role}</div>
-                  <p className="career-summary">{entry.summary}</p>
-                  <ul className="doc-bullets" style={{ marginBottom: 0 }}>
-                    {entry.highlights.map((hl, idx) => (
-                      <li key={idx}>{hl}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
+            <div className="contact-list">
+              {PORTFOLIO.contact.links.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="contact-row"
+                >
+                  <span className="contact-label">{item.label}</span>
+                  <span className="contact-main">
+                    <span className="contact-value">{item.value}</span>
+                    <span className="contact-note">{item.note}</span>
+                  </span>
+                  <span className="contact-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
-        </section>
-
-        {/* 06 / STUDY NOTES */}
-        <section id="output" className="doc-section">
-          <div className="section-kicker">06 / Study Notes</div>
-          <h2 className="section-title">学習メモ・発信</h2>
-
-          <ul className="writing-list">
-            {PORTFOLIO.outputs.map((article) => (
-              <li key={article.title} className="writing-row">
-                <div className="writing-left">
-                  <span className="writing-date">{article.date}</span>
-                  <a
-                    href={article.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="writing-title"
-                  >
-                    {article.title} ↗
-                  </a>
-                </div>
-                <span className="writing-platform">{article.platform}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* 07 / CONTACT */}
-        <section id="contact" className="doc-section">
-          <div className="section-kicker">07 / Contact</div>
-          <h2 className="section-title">連絡先・リンク</h2>
-          <p className="contact-intro">
-            採用のご連絡やカジュアル面談、学習に関するアドバイスなど、メールまたは各種SNSよりお気軽にご連絡ください。
-          </p>
-
-          <div className="contact-table">
-            {PORTFOLIO.contacts.map((c) => (
-              <div key={c.label} className="contact-row">
-                <span className="contact-label">{c.label}</span>
-                <span className="contact-value">{c.value}</span>
-                <div className="contact-actions">
-                  {c.copyable && (
-                    <button
-                      type="button"
-                      className="btn btn-sm"
-                      onClick={() => void handleCopy(c.value)}
-                    >
-                      {copiedValue === c.value ? 'コピー済' : 'コピー'}
-                    </button>
-                  )}
-                  {c.href && (
-                    <a
-                      href={c.href}
-                      target={c.href.startsWith('mailto:') ? undefined : '_blank'}
-                      rel="noreferrer"
-                      className="btn btn-sm"
-                    >
-                      開く ↗
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <footer className="doc-footer">
-            <span>© {new Date().getFullYear()} {PORTFOLIO.profile.name}</span>
-            <span>Built with Vite + React · Deployed on Cloudflare</span>
-          </footer>
         </section>
       </main>
+
+      <footer className="site-footer">
+        <div className="container footer-inner">
+          <span>
+            © {new Date().getFullYear()} {PORTFOLIO.hero.name}
+          </span>
+          <span>Updated {PORTFOLIO.meta.updatedAt}</span>
+        </div>
+      </footer>
     </div>
   );
 }
