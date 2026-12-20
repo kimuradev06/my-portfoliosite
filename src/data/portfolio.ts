@@ -43,6 +43,7 @@ export interface ProjectItem {
   visibility: 'public' | 'private';
   visibilityNote: string;
   summary: string;
+  highlightsLabel?: string;
   highlights: ProjectHighlight[];
   stack: string[];
   links: ProjectLink[];
@@ -136,9 +137,9 @@ export const PORTFOLIO = {
       {
         period: '並行',
         title: 'AI・Web エンジニア転身に向けた個人開発・学習',
-        subtitle: 'Python / FastAPI / React / TypeScript / RAG / AWS',
+        subtitle: 'Python / FastAPI / React / TypeScript / RAG / AWS / SRE',
         summary:
-          'RAG アプリ（travel-shiori-rag）や URL 共有型 Web アプリ（nomikai-share）の設計・実装・テスト・公開を一貫して実施。',
+          'RAG アプリ（travel-shiori-rag）、AWS・SRE 実践プロジェクト（url-shortener-sre）、URL 共有型 Web アプリ（nomikai-share）の設計・実装・検証・公開を一貫して実施。',
       },
       {
         period: '現職',
@@ -162,8 +163,8 @@ export const PORTFOLIO = {
       name: 'travel-shiori-rag',
       subtitle: '旅行のしおり ＋ 自由メモ RAG 検索アプリ',
       category: 'RAG / Full-Stack Web App',
-      visibility: 'private',
-      visibilityNote: 'Private（面接時共有可）',
+      visibility: 'public',
+      visibilityNote: 'Public・公開中',
       summary:
         'ログイン不要・URL 共有で使える旅行のしおり管理と、自由記述メモを対象とした RAG（検索拡張生成）検索を組み合わせた Web アプリケーション。旅程の確認から「あのメモどこだっけ？」の自然言語検索までを安全かつ正確に完結できる設計を目指しました。',
       highlights: [
@@ -197,12 +198,65 @@ export const PORTFOLIO = {
         'Gemini API',
         'Docker',
         'AWS Lambda',
+        'GitHub Actions',
+      ],
+      links: [
+        {
+          label: 'GitHub',
+          href: 'https://github.com/kimuradev06/travel-shiori-rag',
+          primary: true,
+        },
+      ],
+    },
+    {
+      id: 'url-shortener-sre',
+      number: '02',
+      name: 'url-shortener-sre',
+      subtitle: 'URL 短縮サービス × AWS / SRE 実践',
+      category: 'AWS Serverless / SRE Practice',
+      visibility: 'private',
+      visibilityNote: 'Private（面接時共有可）',
+      summary:
+        'アプリ機能を最小限（URL 短縮・HTTP 302 リダイレクト・クリック計測）に絞ることで、AWS 構築・最小権限 IAM・監視アラーム・模擬障害訓練・IaC・CI・負荷テストといった SRE の実務検証に集中したプロジェクト。',
+      highlightsLabel: '設計・SRE 実践ポイント',
+      highlights: [
+        {
+          title: 'AWS サーバーレス ＆ 最小権限 IAM',
+          detail:
+            'AWS Lambda（arm64 コンテナ＋Function URL）・Amazon DynamoDB（オンデマンド＋TTL）・ECR を構築し、対象テーブル 1 個のみ・削除権限なしの最小権限 IAM ロールで保護。',
+        },
+        {
+          title: 'Observability ＆ 5xx アラート',
+          detail:
+            '/health（Liveness）と /ready（Readiness）の分離、1 行 JSON 構造化ログ（latency_ms / db_ms）、CloudWatch メトリクスフィルター＆アラームによる異常検知を構築。',
+        },
+        {
+          title: '模擬障害訓練・Runbook・ポストモーテム',
+          detail:
+            'DB 接続障害を再現し、メトリクスフィルターのキー不一致によるサイレント障害や IAM 実行ロールの権限エラーを切り分け・復旧した実体験を、Google SRE 形式の Runbook・Blameless ポストモーテムに記録。',
+        },
+        {
+          title: 'IaC（Terraform）・CI・SLO 検証',
+          detail:
+            'AWS 構成を Terraform でコード化し、GitHub Actions CI（Python テスト 20 件・Terraform 検証・Docker ビルド）と負荷テストによる SLO 達成（成功率 100%、P95 18.2ms）を実証。',
+        },
+      ],
+      stack: [
+        'Python',
+        'FastAPI',
+        'AWS Lambda',
+        'Amazon DynamoDB',
+        'CloudWatch',
+        'IAM',
+        'Terraform',
+        'Docker',
+        'GitHub Actions',
       ],
       links: [],
     },
     {
       id: 'nomikai-share',
-      number: '02',
+      number: '03',
       name: 'nomikai-share',
       subtitle: 'URL 共有型 飲み会案内アプリ',
       category: 'Web App / Edge Deploy',
@@ -267,13 +321,24 @@ export const PORTFOLIO = {
     },
     {
       category: 'Infrastructure / Cloud',
-      summary: 'コンテナ検証・サーバーレス / エッジ運用',
-      items: ['AWS Lambda', 'Docker', 'Cloudflare Workers / Pages', 'Git / GitHub', 'Linux 基礎'],
+      summary: 'AWS サーバーレス・IaC・監視 / SRE 実践・エッジ運用',
+      items: [
+        'AWS Lambda',
+        'Amazon DynamoDB',
+        'CloudWatch',
+        'IAM',
+        'Terraform',
+        'Docker',
+        'GitHub Actions',
+        'Cloudflare Workers / Pages',
+        'Git / GitHub',
+        'Linux 基礎',
+      ],
     },
   ] satisfies SkillCategory[],
 
   contact: {
-    lead: 'AI エンジニア（第二新卒枠）としての選考・カジュアル面談のご相談や、Private リポジトリ（travel-shiori-rag）のコード・デモ共有につきましては、応募経由または GitHub プロフィールよりお気軽にご連絡ください。',
+    lead: 'AI エンジニア（第二新卒枠）としての選考・カジュアル面談のご相談や、Private リポジトリ（url-shortener-sre）のコード・デモ共有につきましては、応募経由または GitHub プロフィールよりお気軽にご連絡ください。',
     links: [
       {
         label: 'GitHub',

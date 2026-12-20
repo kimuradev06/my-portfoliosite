@@ -29,7 +29,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
       </div>
 
       <div className="project-section">
-        <h4 className="project-section-label">設計の工夫・ポイント</h4>
+        <h4 className="project-section-label">
+          {project.highlightsLabel ?? '設計の工夫・ポイント'}
+        </h4>
         <div
           className={`project-highlights ${
             project.highlights.length === 3 ? 'is-three' : ''
